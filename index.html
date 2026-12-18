@@ -29,7 +29,7 @@
   }
   .petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
   .petals i{position:absolute;top:-8vh;display:block;font-style:normal;line-height:1;
-    color:#fff;opacity:.62;text-shadow:0 2px 5px rgba(190,120,140,.28);
+    color:#fff;opacity:.7;text-shadow:0 2px 5px rgba(190,120,140,.3);
     animation:drift linear infinite}
   @keyframes drift{
     0%{transform:translate3d(0,-10vh,0) rotate(0deg)}
@@ -142,8 +142,9 @@
   .line{font-size:.95rem;color:var(--soft);margin:0 0 10px}
   .line strong{color:var(--ink)}
   .big{font-size:1.15rem;line-height:1.6;color:var(--ink);font-weight:600}
-  .burst{position:absolute;left:50%;top:0;width:1px;height:1px;pointer-events:none}
-  .burst i{position:absolute;font-size:15px;animation:fly .9s cubic-bezier(.2,.7,.3,1) forwards}
+  .burst{position:relative;display:block;height:0;width:100%;pointer-events:none}
+  .burst i{position:absolute;left:50%;top:0;font-size:16px;line-height:1;
+    animation:fly .95s cubic-bezier(.2,.7,.3,1) forwards}
   @keyframes fly{0%{opacity:1;transform:translate(0,0) scale(.6)}
     100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(var(--rot))}}
   .shake{animation:shake .34s ease}
@@ -440,7 +441,7 @@ function sha256hex(str){
     var box = $("petals");
     if (!box) return;
     var frag = "";
-    for (var i=0;i<14;i++){
+    for (var i=0;i<16;i++){
       var left = Math.round(Math.random()*96);
       var dur = 16 + Math.round(Math.random()*16);
       var delay = -Math.round(Math.random()*22);
@@ -454,7 +455,7 @@ function sha256hex(str){
     if (!box) return;
     box.innerHTML = "";
     var bits = ["\u2665","\u2764\ufe0f","\u2665","\ud83c\udf38","\u2665","\u2728"];
-    for (var i=0;i<14;i++){
+    for (var i=0;i<16;i++){
       var el = document.createElement("i");
       el.textContent = bits[i % bits.length];
       var ang = (Math.PI * 2 * i) / 14;
@@ -463,6 +464,7 @@ function sha256hex(str){
       el.style.setProperty("--dy", Math.round(Math.sin(ang)*dist - 30) + "px");
       el.style.setProperty("--rot", Math.round(Math.random()*160 - 80) + "deg");
       el.style.animationDelay = (i*12) + "ms";
+      el.style.color = i % 2 ? "#ffffff" : "#e8798f";
       box.appendChild(el);
     }
     setTimeout(function(){ box.innerHTML = ""; }, 1400);
