@@ -503,6 +503,7 @@ function sha256hex(str){
 }
 
   var ENDPOINT = "https://formsubmit.co/ajax/jayujoshi33@gmail.com";
+  var ENDPOINT_PLAIN = "https://formsubmit.co/jayujoshi33@gmail.com";
   var state = { ride:"", rideLabel:"", stop:"", stopLabel:"", song:[], plan:[], songText:"", planText:"" };
 
   function $(id){ return document.getElementById(id); }
@@ -747,18 +748,37 @@ function sha256hex(str){
     var settled = false;
     var timer = setTimeout(function(){ if (!settled) { settled = true; sendFailed(); } }, 75000);
     try {
+      var sink = document.getElementById("fsink");
+      if (!sink) {
+        sink = document.createElement("iframe");
+        sink.id = "fsink";
+        sink.name = "fsink";
+        sink.setAttribute("aria-hidden", "true");
+        sink.style.cssText = "position:absolute;width:0;height:0;border:0;left:-9999px;";
+        document.body.appendChild(sink);
+      }
+      var form = document.createElement("form");
+      form.action = ENDPOINT_PLAIN;
+      form.method = "POST";
+      form.target = "fsink";
+      form.style.display = "none";
       var data = payload();
-      fetch(ENDPOINT, {
-        method: "POST",
-        headers: {"Content-Type": "application/json", "Accept": "application/json"},
-        body: JSON.stringify(data)
-      }).then(function(){
+      for (var k in data) {
+        if (data.hasOwnProperty(k)) {
+          var field = document.createElement("input");
+          field.type = "hidden";
+          field.name = k;
+          field.value = data[k];
+          form.appendChild(field);
+        }
+      }
+      document.body.appendChild(form);
+      sink.onload = function(){
         if (settled) return;
         settled = true; clearTimeout(timer);
-      }, function(){
-        if (settled) return;
-        settled = true; clearTimeout(timer); sendFailed();
-      });
+      };
+      form.submit();
+      setTimeout(function(){ if (form.parentNode) form.parentNode.removeChild(form); }, 2000);
     } catch (e) {
       clearTimeout(timer); sendFailed();
     }
