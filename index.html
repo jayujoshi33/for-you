@@ -268,7 +268,7 @@
     <h2 id="stopHead">Before we head to our spot, want to stop somewhere?</h2>
     <p>No wrong answer here.</p>
     <div class="choices" id="stopChoices">
-      <button class="choice" data-val="A cafe" data-label="Stop at a cafe">
+      <button class="choice" data-val="A cafe" data-label="A cafe" data-copy="a cafe">
         <span class="body">
           <span>
             <span class="t">Somewhere for coffee</span>
@@ -277,7 +277,7 @@
           <span class="tick" aria-hidden="true">&#10003;</span>
         </span>
       </button>
-      <button class="choice" data-val="Somewhere of her choosing" data-label="Anywhere you like" data-input="1">
+      <button class="choice" data-val="Somewhere of her choosing" data-label="Somewhere you like" data-input="1">
         <span class="body">
           <span>
             <span class="t">Anywhere you like</span>
@@ -330,7 +330,7 @@ var DESTINATION = "our spot";   // e.g. "Marine Drive" or "the new cafe" - used 
 (function(){
   var PASS = "laamine";                 // compared lowercased
   var KEY = "date-site-ok";
-  var state = { ride:"", rideLabel:"", stop:"", stopLabel:"", place:"" };
+  var state = { ride:"", rideLabel:"", stop:"", stopLabel:"", stopCopy:"", place:"" };
 
   function $(id){ return document.getElementById(id); }
   function show(id){
@@ -394,6 +394,7 @@ var DESTINATION = "our spot";   // e.g. "Marine Drive" or "the new cafe" - used 
   wire("stopChoices", function(b){
     state.stop = b.getAttribute("data-val");
     state.stopLabel = b.getAttribute("data-label");
+    state.stopCopy = b.getAttribute("data-copy") || "";
     var wantsInput = b.getAttribute("data-input") === "1";
     $("placeWrap").classList.toggle("on", wantsInput);
     if (wantsInput) setTimeout(function(){ $("place").focus(); }, 260);
@@ -410,23 +411,28 @@ var DESTINATION = "our spot";   // e.g. "Marine Drive" or "the new cafe" - used 
   $("stopNext").addEventListener("click", function(){
     if (!state.stop) return;
     var extra = ($("place").value || "").trim();
-    var stopText = state.stopLabel;
-    if (state.stop === "Somewhere of her choosing" && extra) stopText = extra;
-    if (state.stop === "Somewhere of her choosing" && !extra) stopText = "Somewhere she picks";
+    var rowText = state.stopLabel;
+    var copyText = state.stopCopy;
+    if (state.stop === "Somewhere of her choosing") {
+      rowText = extra || "Somewhere you pick";
+      copyText = extra || "a place of her choosing";
+    }
+    state.place = extra;
+    state.rowStop = rowText;
+    state.copyStop = copyText;
     $("sumRide").textContent = state.rideLabel;
-    $("sumStop").textContent = stopText;
+    $("sumStop").textContent = rowText;
     $("copiedMsg").textContent = "";
     show("s3");
   });
 
   // --- copy ---
   function summaryText(){
-    var stop = $("sumStop").textContent;
-    var ride = $("sumRide").textContent;
+    var ride = state.rideLabel;
     var dest = DESTINATION || "where we're going";
     var t = "Plan: " + ride + " to pick me up, ";
-    if (stop === "Straight there") { t += "straight to " + dest + ". "; }
-    else { t += "stopping at " + stop + " first, then " + dest + ". "; }
+    if (state.stop === "Straight there") { t += "straight to " + dest + ". "; }
+    else { t += "stopping at " + (state.copyStop || "somewhere") + " first, then on to " + dest + ". "; }
     t += "See you soon. Jayesh";
     return t;
   }
