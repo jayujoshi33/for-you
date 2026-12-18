@@ -414,7 +414,6 @@ function sha256hex(str){
   return out;
 }
 
-  var KEY = "date-site-ok";
   var ENDPOINT = "https://formsubmit.co/ajax/jayujoshi33@gmail.com";
   var state = { ride:"", rideLabel:"", stop:"", stopLabel:"", song:"", plan:"" };
 
@@ -433,14 +432,9 @@ function sha256hex(str){
     }
   }
 
-  var unlocked = false;
-  try { unlocked = sessionStorage.getItem(KEY) === "1" || localStorage.getItem(KEY) === "1"; } catch(e){}
-  if (unlocked) { show("s1"); }
-
   function unlock(){
     var v = ($("pw").value || "").trim().toLowerCase();
     if (sha256hex(GATE_SALT + v) === GATE_HASH) {
-      try { sessionStorage.setItem(KEY,"1"); localStorage.setItem(KEY,"1"); } catch(e){}
       $("pwerr").textContent = "";
       show("s1");
     } else {
