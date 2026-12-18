@@ -43,6 +43,9 @@
     display:none;
   }
   .screen.on{display:block;animation:in .42s cubic-bezier(.22,.9,.28,1) both}
+  @media (max-width:520px){
+    .app{align-items:flex-start;padding-top:calc(26px + env(safe-area-inset-top))}
+  }
   @keyframes in{
     from{opacity:0;transform:translateY(14px)}
     to{opacity:1;transform:none}
@@ -159,6 +162,7 @@
     display:block;
     width:100%;
     aspect-ratio:16/10;
+    height:auto;
     object-fit:cover;
     background:#eee2de;
   }
@@ -192,8 +196,9 @@
   .row .v{font-size:1rem;line-height:1.4}
   .sign{
     font-family:Georgia,serif;font-style:italic;font-size:1.05rem;color:var(--ink);
-    margin:22px 0 0;
+    margin:22px 0 0;line-height:1.5;
   }
+  .sign .name{font-style:normal;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
   .copied{
     text-align:center;font-size:.86rem;color:var(--accent);min-height:1.2em;margin-top:10px;
   }
@@ -309,7 +314,7 @@
     </div>
     <button class="btn" id="copyBtn">Copy and send to Jayesh</button>
     <p class="copied" id="copiedMsg" role="status"></p>
-    <p class="sign">See you soon. &#8212; Jayesh</p>
+    <p class="sign">See you soon.<br><span class="name">Jayesh</span></p>
     <button class="back" id="back2" type="button">change something</button>
     <p class="fine">Photos: <a href="https://commons.wikimedia.org/wiki/File:Hero_Honda_Pleasure_(side_view).jpg">Hero Honda Pleasure</a> by David Brossard, cropped by Physikusin (CC BY-SA 2.0); <a href="https://commons.wikimedia.org/wiki/File:Auto-rickshaw_Bajaj.jpg">Auto-rickshaw Bajaj</a> by Oleg Yunakov (CC BY-SA 4.0).</p>
   </section>
@@ -417,11 +422,11 @@ var DESTINATION = "our spot";   // e.g. "Marine Drive" or "the new cafe" - used 
   function summaryText(){
     var stop = $("sumStop").textContent;
     var ride = $("sumRide").textContent;
-    var dest = DESTINATION ? (" to " + DESTINATION) : "";
+    var dest = DESTINATION || "where we're going";
     var t = "Plan: " + ride + " to pick me up, ";
-    if (stop === "Straight there") { t += "straight" + dest + ". "; }
-    else { t += "stopping at " + stop + " first, then" + dest + ". "; }
-    t += "See you soon - from your date page";
+    if (stop === "Straight there") { t += "straight to " + dest + ". "; }
+    else { t += "stopping at " + stop + " first, then " + dest + ". "; }
+    t += "See you soon. Jayesh";
     return t;
   }
 
