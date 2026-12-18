@@ -398,9 +398,11 @@ var DESTINATION = "your place";    // e.g. "Marine Drive" - used on the stop que
   function nudge(id){
     var el = $(id);
     var r = el.getBoundingClientRect();
-    if (r.bottom > window.innerHeight - 6) {
-      try { el.scrollIntoView({block:"end", behavior:"smooth"}); }
-      catch(e){ el.scrollIntoView(false); }
+    var gap = 26;
+    if (r.bottom > window.innerHeight - gap) {
+      var y = window.pageYOffset + r.bottom - (window.innerHeight - gap);
+      try { window.scrollTo({top:y, behavior:"smooth"}); }
+      catch(e){ window.scrollTo(0, y); }
     }
   }
 
