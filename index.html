@@ -70,13 +70,13 @@
     line-height:1.28;
     margin:0 0 8px;
   }
-  p{margin:0 0 16px;color:var(--soft);line-height:1.55;font-size:1rem}
+  p{margin:0 0 14px;color:var(--soft);line-height:1.55;font-size:1rem}
   .kicker{
     text-transform:uppercase;
     letter-spacing:.16em;
     font-size:.7rem;
     color:var(--accent);
-    margin:0 0 14px;
+    margin:0 0 10px;
     font-weight:600;
   }
   .dots{display:flex;gap:6px;margin:0 0 18px}
@@ -108,6 +108,8 @@
 
   .btn{
     width:100%;
+    position:sticky;
+    bottom:calc(10px + env(safe-area-inset-bottom));
     margin-top:14px;
     padding:17px 20px;
     font-size:1rem;
@@ -161,12 +163,12 @@
   .choice .ph{
     display:block;
     width:100%;
-    aspect-ratio:16/10;
+    aspect-ratio:16/9;
     height:auto;
     object-fit:cover;
     background:#eee2de;
   }
-  .choice .body{padding:14px 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .choice .body{padding:12px 16px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
   .choice .t{font-size:1.05rem;font-weight:600;display:block}
   .choice .s{font-size:.85rem;color:var(--soft);display:block;margin-top:2px}
   .tick{
