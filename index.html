@@ -31,15 +31,15 @@
     background-attachment:fixed;
     min-height:100dvh;
   }
-  /* soft decorative layer: blobs + tiny hearts */
+  /* soft decorative layer: blobs + a faint dot grid */
   .deco{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
   .deco::before,.deco::after{content:"";position:absolute;border-radius:50%;filter:blur(46px);opacity:.5}
   .deco::before{width:330px;height:330px;background:#ffd9d0;top:-110px;left:-90px}
   .deco::after{width:380px;height:380px;background:#e5dcff;bottom:-140px;right:-110px}
   .deco i{
     position:absolute;inset:0;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M32 45c-9-6.5-16-12.5-16-19.5a8 8 0 0116-3.5 8 8 0 0116 3.5c0 7-7 13-16 19.5z' fill='%23b4475f' fill-opacity='0.03'/%3E%3C/svg%3E");
-    background-size:40px 40px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='5' cy='5' r='1.3' fill='%23b4475f' fill-opacity='0.09'/%3E%3Ccircle cx='18' cy='16' r='0.9' fill='%237d6bd6' fill-opacity='0.09'/%3E%3C/svg%3E");
+    background-size:26px 26px;
     opacity:.9;
   }
   .app{
@@ -141,6 +141,7 @@
   .row .v{font-size:.98rem;line-height:1.4}
   .sign{font-family:Georgia,serif;font-style:italic;font-size:1.05rem;color:var(--ink);margin:22px 0 0;line-height:1.5}
   .sign .name{font-style:normal;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .aside{font-size:.9rem;color:#8d7a82;font-style:italic;margin:18px 0 0;line-height:1.5}
   .copied{text-align:center;font-size:.86rem;color:var(--accent);min-height:1.2em;margin-top:10px}
   .fine{margin-top:24px;font-size:.68rem;color:#ab9a9f;line-height:1.5}
   .fine a{color:#ab9a9f}
@@ -155,11 +156,11 @@
   <!-- 1. password gate -->
   <section class="screen on gate" id="s0">
     <div class="lock" aria-hidden="true">&#128274;</div>
-    <h1>A little something<br>for you</h1>
-    <p>Private page. Put in the word I gave you and come in.</p>
+    <h1>I made you<br>a thing</h1>
+    <p>Private page. Type the word I sent you.</p>
     <input class="field" id="pw" type="password" inputmode="text" autocomplete="off"
            autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="the word" aria-label="Password">
-    <button class="btn" id="go">Open</button>
+    <button class="btn" id="go">Open it</button>
     <p class="err" id="pwerr" role="status"></p>
   </section>
 
@@ -168,9 +169,9 @@
     <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     <p class="kicker">Before we start</p>
     <h2 id="hello">Hi,</h2>
-    <p>I made this so the next few days go the way you'd like them to. Four small questions, then it's a plan.</p>
-    <p>Pick whatever feels right. Nothing here is fixed.</p>
-    <button class="btn" id="startBtn">Let's go</button>
+    <p>You're coming down and I'm dropping you at the place you're staying. Four small questions first, then I'll know what to arrange.</p>
+    <p>Pick whatever suits you. None of it is permanent.</p>
+    <button class="btn" id="startBtn">Fine, let's go</button>
   </section>
 
   <!-- 3. the ride -->
@@ -185,7 +186,7 @@
         <span class="body">
           <span>
             <span class="t">Hero Pleasure</span>
-            <span class="s">my scooter, you on the back</span>
+            <span class="s">my scooter. helmet included.</span>
           </span>
           <span class="tick" aria-hidden="true">&#10003;</span>
         </span>
@@ -195,7 +196,7 @@
         <span class="body">
           <span>
             <span class="t">Auto rickshaw</span>
-            <span class="s">we sit together in the back</span>
+            <span class="s">cheaper, and better stories</span>
           </span>
           <span class="tick" aria-hidden="true">&#10003;</span>
         </span>
@@ -215,6 +216,7 @@
     </div>
     <button class="btn dim" id="rideNext">Next</button>
     <button class="back" data-back="s1" type="button">back</button>
+    <p class="aside">For the record: I drive like a responsible adult. Mostly.</p>
   </section>
 
   <!-- 4. stop on the way -->
@@ -228,7 +230,7 @@
         <span class="body">
           <span>
             <span class="t">Somewhere for coffee</span>
-            <span class="s">sit for a bit, talk</span>
+            <span class="s">sit for a bit</span>
           </span>
           <span class="tick" aria-hidden="true">&#10003;</span>
         </span>
@@ -246,7 +248,7 @@
         <span class="body">
           <span>
             <span class="t">Straight there</span>
-            <span class="s">no stops, just us</span>
+            <span class="s">no stops, straight there</span>
           </span>
           <span class="tick" aria-hidden="true">&#10003;</span>
         </span>
@@ -257,13 +259,14 @@
     </div>
     <button class="btn dim" id="stopNext">Next</button>
     <button class="back" data-back="s2" type="button">back</button>
+    <p class="aside">Straight there is a completely valid answer. Allegedly.</p>
   </section>
 
   <!-- 5. keep ready for her stay -->
   <section class="screen" id="s4">
     <div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></div>
     <p class="kicker">Three</p>
-    <h2>You're staying a few days.<br>What should I keep ready?</h2>
+    <h2>You're here a few days.<br>What should I keep ready?</h2>
     <p>Pick as many as you like.</p>
     <div class="chips" id="readyChips">
       <button class="chip" data-val="Chai or coffee">Chai or coffee</button>
@@ -287,20 +290,21 @@
     <div class="chips" id="doChips">
       <button class="chip" data-val="A long walk">A long walk</button>
       <button class="chip" data-val="Something sweet to eat">Something sweet</button>
-      <button class="chip" data-val="A film at home">A film at home</button>
-      <button class="chip" data-val="Just stay in and talk">Stay in and talk</button>
+      <button class="chip" data-val="Local food">Local food</button>
+      <button class="chip" data-val="Something to see">Something to see</button>
     </div>
     <div style="margin-top:14px">
       <input class="field" id="doOther" type="text" placeholder="or tell me your own idea" aria-label="Your own idea for what to do" maxlength="90">
     </div>
     <button class="btn" id="doNext">Next</button>
     <button class="back" data-back="s4" type="button">back</button>
+    <p class="aside">I have a list of ideas. The list is in my head. It's a good list.</p>
   </section>
 
   <!-- 7. summary -->
   <section class="screen" id="s6">
     <p class="kicker">That's the plan</p>
-    <h2>So this is us, then.</h2>
+    <h2>Ok. That's the plan, then.</h2>
     <p>Send this to me so I know what to get ready.</p>
     <div class="sheet">
       <div class="row"><span class="k">Ride</span><span class="v" id="sumRide"></span></div>
@@ -310,7 +314,7 @@
     </div>
     <button class="btn" id="copyBtn">Copy and send to Jayesh</button>
     <p class="copied" id="copiedMsg" role="status"></p>
-    <p class="sign">See you soon.<br><span class="name">Jayesh</span></p>
+    <p class="sign">That's the lot.<br><span class="name">Jayesh</span></p>
     <button class="back" data-back="s5" type="button">change something</button>
     <p class="fine">Photos: <a href="https://commons.wikimedia.org/wiki/File:Hero_Honda_Pleasure_(side_view).jpg">Hero Honda Pleasure</a> by David Brossard, cropped by Physikusin (CC BY-SA 2.0); <a href="https://commons.wikimedia.org/wiki/File:Auto-rickshaw_Bajaj.jpg">Auto-rickshaw Bajaj</a> by Oleg Yunakov (CC BY-SA 4.0).</p>
   </section>
@@ -320,7 +324,7 @@
 <script>
 // ---------- the two things you might want to change ----------
 var HER_NAME = "";                 // her name, e.g. "Aarti" - shown on the welcome page
-var DESTINATION = "our spot";      // e.g. "Marine Drive" - used on the stop question and in the plan
+var DESTINATION = "your place";    // e.g. "Marine Drive" - used on the stop question and in the plan
 // --------------------------------------------------------------
 
 (function(){
@@ -342,8 +346,8 @@ var DESTINATION = "our spot";      // e.g. "Marine Drive" - used on the stop que
   // destination wording
   var head = $("stopHead");
   head.innerHTML = DESTINATION
-    ? "Before we head to " + DESTINATION + ",<br>want to stop somewhere?"
-    : "Before we head out,<br>want to stop somewhere?";
+    ? "Before I drop you at " + DESTINATION + ",<br>want to stop somewhere?"
+    : "Before I drop you off,<br>want to stop somewhere?";
 
   // --- gate ---
   var unlocked = false;
@@ -465,7 +469,7 @@ var DESTINATION = "our spot";      // e.g. "Marine Drive" - used on the stop que
     var dos = state.doItems.slice();
     if (doExtra) dos.push(doExtra);
 
-    state.readyText = ready.length ? ready.join(", ") : "nothing, just you";
+    state.readyText = ready.length ? ready.join(", ") : "nothing extra";
     state.doText = dos.length ? dos.join(", ") : "your call";
 
     $("sumRide").textContent = state.rideLabel;
@@ -478,12 +482,12 @@ var DESTINATION = "our spot";      // e.g. "Marine Drive" - used on the stop que
 
   // copy
   function summaryText(){
-    var dest = DESTINATION || "where we're going";
+    var dest = DESTINATION || "where you're staying";
     var line1 = "Plan: " + state.rideCopy + " to pick me up, ";
     line1 += (state.stop === "Straight there")
       ? ("straight to " + dest + ".")
       : ("stopping at " + (state.stopCopy || "somewhere") + " first, then on to " + dest + ".");
-    var lines = [line1, "Keep ready: " + state.readyText, "To do: " + state.doText, "See you soon!"];
+    var lines = [line1, "Keep ready: " + state.readyText, "To do: " + state.doText, "That's the plan."];
     if (HER_NAME) { lines.unshift(HER_NAME + "'s plan"); }
     return lines.join("\n");
   }
