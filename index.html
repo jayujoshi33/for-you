@@ -184,11 +184,24 @@
   .shake{animation:shake .3s ease}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
   @media (max-width:400px){
-    #s7 .row{padding:11px 0}
-    #s7 .tap{margin:16px 0 4px}
-    #s7 .flight,#s7 .last{margin:0 0 2px}
-    #s7 .ask{margin:12px 0 2px}
-    #s7 .btn{margin-top:14px}
+    .app{padding:22px 18px 40px}
+    .prog{margin-bottom:18px}
+    .emojis{margin-bottom:9px;font-size:.85rem}
+    #s7 h2{margin-bottom:10px;font-size:1.62rem}
+    #s7 .row{padding:9px 0}
+    #s7 .row .v{font-size:.9rem}
+    #s7 .tap{margin:12px 0 2px;font-size:.92rem}
+    #s7 .flight,#s7 .last{font-size:.88rem;line-height:1.5;margin:0 0 2px}
+    #s7 .ask{margin:10px 0 2px;gap:6px}
+    #s7 .arow .field{padding:9px 12px;font-size:.9rem}
+    #s7 .arow label{flex-basis:58px;font-size:.55rem}
+    #s7 .btn{margin-top:10px;padding:14px 20px}
+  }
+  @media (max-width:370px){
+    #s7 .ask{flex-direction:row;align-items:center}
+    #s7 .arow{flex:1;min-width:0}
+    #s7 .arow label{display:none}
+    #s7 .arow .field{padding:9px 11px;font-size:.86rem}
   }
   @media (max-width:370px){
     .app{padding:24px 18px 44px}
