@@ -745,15 +745,13 @@ function sha256hex(str){
     $("thanksMsg").textContent = "Sent. Now go pack. \u2708\ufe0f";
     $("sendBtn").classList.add("dim");
     var settled = false;
-    var timer = setTimeout(function(){ if (!settled) { settled = true; sendFailed(); } }, 30000);
+    var timer = setTimeout(function(){ if (!settled) { settled = true; sendFailed(); } }, 75000);
     try {
-      var body = new FormData();
       var data = payload();
-      for (var k in data) { if (data.hasOwnProperty(k)) body.append(k, data[k]); }
       fetch(ENDPOINT, {
         method: "POST",
-        headers: {"Accept": "application/json"},
-        body: body
+        headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify(data)
       }).then(function(){
         if (settled) return;
         settled = true; clearTimeout(timer);
