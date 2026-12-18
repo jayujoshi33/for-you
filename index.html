@@ -142,6 +142,8 @@
   .sign{font-family:Georgia,serif;font-style:italic;font-size:1.05rem;color:var(--ink);margin:22px 0 0;line-height:1.5}
   .sign .name{font-style:normal;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
   .aside{font-size:.9rem;color:#8d7a82;font-style:italic;margin:18px 0 0;line-height:1.5}
+  .thanks{text-align:center;font-size:.95rem;color:var(--accent);min-height:1.2em;margin-top:12px}
+  .warm{font-family:Georgia,serif;font-size:1.12rem;line-height:1.5;color:var(--ink);margin:22px 0 0}
   .copied{text-align:center;font-size:.86rem;color:var(--accent);min-height:1.2em;margin-top:10px}
   .fine{margin-top:24px;font-size:.68rem;color:#ab9a9f;line-height:1.5}
   .fine a{color:#ab9a9f}
@@ -331,8 +333,10 @@
       <div class="row"><span class="k">Keep ready</span><span class="v" id="sumReady"></span></div>
       <div class="row"><span class="k">To do</span><span class="v" id="sumDo"></span></div>
     </div>
-    <button class="btn" id="copyBtn">Copy and send to Jayesh</button>
-    <p class="copied" id="copiedMsg" role="status"></p>
+    <p class="warm">I'm so happy you're coming to Pune, cutie.</p>
+    <button class="btn" id="sendBtn">Send it</button>
+    <p class="thanks" id="thanksMsg" role="status"></p>
+    <p class="err" id="sendErr" role="status"></p>
     <p class="sign">No backing out now.<br><span class="name">Jayesh</span></p>
     <button class="back" data-back="s5" type="button">change something</button>
     <p class="fine">Photos: <a href="https://commons.wikimedia.org/wiki/File:Hero_Honda_Pleasure_(side_view).jpg">Hero Honda Pleasure</a> by David Brossard, cropped by Physikusin (CC BY-SA 2.0); <a href="https://commons.wikimedia.org/wiki/File:Auto-rickshaw_Bajaj.jpg">Auto-rickshaw Bajaj</a> by Oleg Yunakov (CC BY-SA 4.0).</p>
@@ -343,7 +347,8 @@
 <script>
 // ---------- the two things you might want to change ----------
 var HER_NAME = "";                 // her name, e.g. "Aarti" - shown on the welcome page
-var DESTINATION = "your place";    // e.g. "Marine Drive" - used on the stop question and in the plan
+var DESTINATION = "Pune";          // used in the plan she sends back
+var FORM_ENDPOINT = "https://formsubmit.co/ajax/jayujoshi33@gmail.com";
 // --------------------------------------------------------------
 
 (function(){
@@ -495,50 +500,61 @@ var DESTINATION = "your place";    // e.g. "Marine Drive" - used on the stop que
     $("sumStop").textContent = state.stop === "Straight there" ? "Straight there" : state.stopLabel;
     $("sumReady").textContent = state.readyText;
     $("sumDo").textContent = state.doText;
-    $("copiedMsg").textContent = "";
+    $("thanksMsg").textContent = ""; $("sendErr").textContent = "";
     show("s6");
   });
 
-  // copy
-  function summaryText(){
-    var dest = DESTINATION || "the place you're staying";
+  // send her answers
+  function payload(){
     var stopLine = (state.stop === "Straight there")
-      ? "straight there, no stops"
-      : ((state.stopCopy || "somewhere") + " first, then on to " + dest);
-    var lines = ["Okay, here's the plan.",
-                 "Pick up: " + state.rideCopy,
-                 "Stop: " + stopLine,
-                 "Keep ready: " + state.readyText,
-                 "Do: " + state.doText,
-                 "No backing out now."];
-    if (HER_NAME) { lines.unshift(HER_NAME + "'s plan"); }
-    return lines.join("\n");
+      ? "Straight there"
+      : (state.stopLabel || "Somewhere");
+    var out = {
+      _subject: "She answered the page",
+      _template: "table",
+      _captcha: "false",
+      Ride: state.rideLabel,
+      Stop: stopLine,
+      "Keep ready": state.readyText,
+      "To do": state.doText
+    };
+    if (HER_NAME) out.Name = HER_NAME;
+    return out;
   }
 
-  function fallbackCopy(text){
-    var ta = document.createElement("textarea");
-    ta.value = text; ta.setAttribute("readonly","");
-    ta.style.position = "fixed"; ta.style.top = "-1000px";
-    document.body.appendChild(ta); ta.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
-    document.body.removeChild(ta);
-    return ok;
+  var sending = false;
+  function sendFailed(){
+    sending = false;
+    $("thanksMsg").textContent = "";
+    $("sendErr").textContent = "That didn't go through. Tap again?";
+    $("sendBtn").classList.remove("dim");
   }
 
-  $("copyBtn").addEventListener("click", function(){
-    var text = summaryText();
-    function done(ok){
-      $("copiedMsg").textContent = ok
-        ? "Copied. Now paste it to Jayesh."
-        : "Copy didn't work here. Long-press the plan above and copy it.";
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
-    } else {
-      done(fallbackCopy(text));
+  $("sendBtn").addEventListener("click", function(){
+    if (sending) return;
+    sending = true;
+    $("sendErr").textContent = "";
+    $("thanksMsg").textContent = "Sent. Now go get ready.";
+    $("sendBtn").classList.add("dim");
+    var settled = false;
+    var timer = setTimeout(function(){ if (!settled) { settled = true; sendFailed(); } }, 12000);
+    try {
+      fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify(payload())
+      }).then(function(r){
+        if (settled) return;
+        settled = true; clearTimeout(timer);
+      }, function(){
+        if (settled) return;
+        settled = true; clearTimeout(timer); sendFailed();
+      });
+    } catch (e) {
+      clearTimeout(timer); sendFailed();
     }
   });
+
 })();
 </script>
 </body>
