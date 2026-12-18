@@ -373,6 +373,16 @@ var DESTINATION = "our spot";      // e.g. "Marine Drive" - used on the stop que
   }
   $("startBtn").addEventListener("click", function(){ show("s2"); });
 
+  // bring the next button into view when it is below the fold
+  function nudge(id){
+    var el = $(id);
+    var r = el.getBoundingClientRect();
+    if (r.bottom > window.innerHeight - 6) {
+      try { el.scrollIntoView({block:"end", behavior:"smooth"}); }
+      catch(e){ el.scrollIntoView(false); }
+    }
+  }
+
   // single choice groups
   function wire(containerId, onPick){
     var box = $(containerId);
@@ -393,6 +403,7 @@ var DESTINATION = "our spot";      // e.g. "Marine Drive" - used on the stop que
     $("rideOtherWrap").classList.toggle("on", wants === "rideOther");
     if (wants === "rideOther") setTimeout(function(){ $("rideOther").focus(); }, 250);
     $("rideNext").classList.remove("dim");
+    setTimeout(function(){ nudge("rideNext"); }, 320);
   });
 
   wire("stopChoices", function(btn){
@@ -403,6 +414,7 @@ var DESTINATION = "our spot";      // e.g. "Marine Drive" - used on the stop que
     $("stopOtherWrap").classList.toggle("on", wants === "stopOther");
     if (wants === "stopOther") setTimeout(function(){ $("stopOther").focus(); }, 250);
     $("stopNext").classList.remove("dim");
+    setTimeout(function(){ nudge("stopNext"); }, 320);
   });
 
   // multi select chips
