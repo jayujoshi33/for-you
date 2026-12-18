@@ -28,6 +28,12 @@
     background-attachment:fixed;
     min-height:100vh; -webkit-text-size-adjust:100%;
   }
+  .glow{position:fixed;inset:-15%;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(42% 38% at 24% 16%, rgba(232,196,186,.6), rgba(232,196,186,0) 72%),
+      radial-gradient(46% 42% at 80% 80%, rgba(214,176,182,.45), rgba(214,176,182,0) 72%);
+    animation:breathe 52s ease-in-out infinite alternate}
+  @keyframes breathe{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2.5%,0) scale(1.09)}}
   .petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
   .petals i{position:absolute;top:-10vh;display:block;font-style:normal;line-height:1;
     color:#fff;opacity:.55;text-shadow:0 1px 3px rgba(120,90,80,.18);
@@ -39,12 +45,44 @@
   }
   .app{position:relative;z-index:1;max-width:430px;margin:0 auto;padding:30px 22px 52px}
   .screen{display:none}
-  .screen.on{display:block;animation:rise .34s ease-out both}
-  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .screen.on{display:block;animation:enter .34s cubic-bezier(.2,.75,.3,1) backwards}
+  @keyframes enter{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:none}}
+  .screen.leaving{display:block;position:absolute;pointer-events:none;
+    animation:leave .27s ease forwards}
+  @keyframes leave{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-13px) scale(.985)}}
 
-  .prog{display:flex;gap:6px;margin:0 0 28px}
-  .prog i{flex:1;height:2px;border-radius:2px;background:rgba(36,30,28,.10);transition:background .4s ease}
-  .prog i.on{background:var(--rose)}
+  .screen.on > *:not(.choices):not(.chips):not(.sheet){animation:fadeUp .4s cubic-bezier(.2,.75,.3,1) backwards}
+  .screen.on > *:nth-child(1){animation-delay:.02s}
+  .screen.on > *:nth-child(2){animation-delay:.07s}
+  .screen.on > *:nth-child(3){animation-delay:.12s}
+  .screen.on > *:nth-child(4){animation-delay:.17s}
+  .screen.on > *:nth-child(5){animation-delay:.22s}
+  .screen.on > *:nth-child(6){animation-delay:.27s}
+  .screen.on > *:nth-child(7){animation-delay:.32s}
+  .screen.on > *:nth-child(8){animation-delay:.37s}
+  .screen.on > *:nth-child(9){animation-delay:.42s}
+  .screen.on > *:nth-child(10){animation-delay:.47s}
+  .screen.on .choices > *, .screen.on .chips > *{animation:fadeUp .4s cubic-bezier(.2,.75,.3,1) backwards}
+  .screen.on .choices > *:nth-child(1), .screen.on .chips > *:nth-child(1){animation-delay:.12s}
+  .screen.on .choices > *:nth-child(2), .screen.on .chips > *:nth-child(2){animation-delay:.17s}
+  .screen.on .choices > *:nth-child(3), .screen.on .chips > *:nth-child(3){animation-delay:.22s}
+  .screen.on .choices > *:nth-child(4), .screen.on .chips > *:nth-child(4){animation-delay:.27s}
+  .screen.on .choices > *:nth-child(5), .screen.on .chips > *:nth-child(5){animation-delay:.32s}
+  .screen.on .sheet .row{animation:fadeUp .4s cubic-bezier(.2,.75,.3,1) backwards}
+  .screen.on .sheet .row:nth-child(1){animation-delay:.10s}
+  .screen.on .sheet .row:nth-child(2){animation-delay:.17s}
+  .screen.on .sheet .row:nth-child(3){animation-delay:.24s}
+  .screen.on .sheet .row:nth-child(4){animation-delay:.31s}
+  #s7 > *:nth-child(4){animation-delay:.40s}
+  #s7 > *:nth-child(5){animation-delay:.45s}
+  #s7 > *:nth-child(6){animation-delay:.50s}
+  #s7 > *:nth-child(7){animation-delay:.56s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+
+  .prog{position:relative;height:2px;border-radius:2px;background:rgba(36,30,28,.10);
+    margin:0 0 28px;overflow:hidden}
+  .prog .fill{display:block;height:100%;width:0;border-radius:2px;background:var(--rose);
+    transition:width .55s cubic-bezier(.35,.8,.3,1)}
 
   .emojis{font-size:.92rem;letter-spacing:.14em;margin:0 0 14px;text-align:center;opacity:.92}
   .lock{font-size:1.5rem;text-align:center;margin:2px 0 10px;opacity:.9}
@@ -80,7 +118,8 @@
   .choice{display:block;width:100%;text-align:left;padding:0;border:1px solid var(--line);
     background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;font-family:inherit;
     box-shadow:0 1px 2px rgba(36,30,28,.04);
-    transition:border-color .2s, box-shadow .2s, transform .2s}
+    transition:border-color .2s, box-shadow .2s, transform .28s cubic-bezier(.2,1.2,.35,1)}
+  .choice.pressing{transition:transform .11s ease-out}
   .choice.sel{border-color:rgba(164,82,95,.55);
     box-shadow:0 1px 2px rgba(36,30,28,.05), 0 10px 24px rgba(36,30,28,.07)}
   .ph{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;
@@ -93,16 +132,23 @@
     background:transparent;border:1px solid rgba(36,30,28,.18);transition:background .2s,border-color .2s}
   .heart svg{width:13px;height:13px;fill:none;stroke:var(--muted);stroke-width:1.7;stroke-linejoin:round;
     transition:fill .2s,stroke .2s}
-  .choice.sel .heart{background:var(--rose);border-color:var(--rose)}
+  .choice.sel .heart{background:var(--rose);border-color:var(--rose);
+    animation:heartPop .38s cubic-bezier(.2,1.5,.4,1) backwards}
+  @keyframes heartPop{0%{transform:scale(.55)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
   .choice.sel .heart svg{fill:#fff;stroke:#fff}
 
   .reveal{max-height:0;overflow:hidden;transition:max-height .34s ease, opacity .28s;opacity:0}
   .reveal.on{max-height:120px;opacity:1;margin-top:12px}
 
   .chips{display:flex;flex-wrap:wrap;gap:9px;margin:4px 0 0}
-  .chip{font-family:inherit;font-size:.9rem;font-weight:500;color:#4b413c;cursor:pointer;
+  .chip{position:relative;font-family:inherit;font-size:.9rem;font-weight:500;color:#4b413c;cursor:pointer;
     background:var(--card);border:1px solid rgba(36,30,28,.14);border-radius:10px;padding:10px 15px;
     transition:background .18s, border-color .18s, color .18s, transform .14s}
+  .chip.bump{animation:chipPop .36s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes chipPop{0%{transform:scale(1)}34%{transform:scale(.93)}68%{transform:scale(1.045)}100%{transform:scale(1)}}
+  .chip.bump::before{content:'';position:absolute;inset:-3px;border-radius:12px;
+    border:1px solid rgba(164,82,95,.45);pointer-events:none;animation:halo .5s ease-out forwards}
+  @keyframes halo{from{opacity:.85;transform:scale(.97)}to{opacity:0;transform:scale(1.16)}}
   .chip:active{transform:scale(.98)}
   .chip.sel{background:var(--rose-tint);border-color:rgba(164,82,95,.45);color:var(--rose-deep)}
 
@@ -139,10 +185,13 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .petals{display:none}
+    .glow{display:none}
+    .prog .fill{transition:none}
   }
 </style>
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
 <div class="petals" id="petals" aria-hidden="true"></div>
 <main class="app">
   <div class="prog" id="prog" aria-hidden="true"></div>
@@ -423,19 +472,15 @@ function sha256hex(str){
   function buildProg(){
     var box = $("prog");
     if (!box) return;
-    var frag = "";
-    for (var i=0;i<7;i++) frag += "<i></i>";
-    box.innerHTML = frag;
+    box.innerHTML = '<span class="fill"></span>';
   }
   function paintProg(id){
     var box = $("prog");
     if (!box) return;
     var step = STEP_OF[id] || 0;
-    box.style.display = step ? "flex" : "none";
-    var list = box.querySelectorAll("i");
-    for (var i=0;i<list.length;i++){
-      if (i < step) list[i].classList.add("on"); else list[i].classList.remove("on");
-    }
+    box.style.visibility = step ? "visible" : "hidden";
+    var fill = box.querySelector(".fill");
+    if (fill) fill.style.width = (step / 7 * 100) + "%";
   }
   function buildPetals(){
     var box = $("petals");
@@ -451,13 +496,60 @@ function sha256hex(str){
     box.innerHTML = frag;
   }
   function show(id){
-    var all = document.querySelectorAll(".screen");
-    for (var i=0;i<all.length;i++) all[i].classList.remove("on");
-    $(id).classList.add("on");
+    var next = $(id);
+    var cur = document.querySelector(".screen.on");
+    if (cur === next) return;
+    if (cur){
+      var app = document.querySelector(".app");
+      var cs = window.getComputedStyle(app);
+      cur.style.top = cs.paddingTop;
+      cur.style.left = cs.paddingLeft;
+      cur.style.right = cs.paddingRight;
+      cur.classList.add("leaving");
+      cur.classList.remove("on");
+      setTimeout(function(){
+        cur.classList.remove("leaving");
+        cur.style.top = ""; cur.style.left = ""; cur.style.right = "";
+      }, 300);
+    }
+    next.classList.add("on");
     paintProg(id);
     window.scrollTo(0,0);
   }
   buildProg(); buildPetals(); paintProg("s0");
+
+  var REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function cardOf(el){ return el && el.closest ? el.closest(".choice") : null; }
+  function press(e){
+    if (REDUCE) return;
+    var card = cardOf(e.target);
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width/2)) / (r.width/2)));
+    var dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height/2)) / (r.height/2)));
+    card.classList.add("pressing");
+    card.style.transform = "perspective(760px) rotateX(" + (dy * 1.5).toFixed(2) + "deg) rotateY(" +
+      (dx * -1.8).toFixed(2) + "deg) scale(.986)";
+  }
+  function unpress(e){
+    var card = cardOf(e.target);
+    if (!card) return;
+    card.classList.remove("pressing");
+    card.style.transform = "";
+  }
+  document.addEventListener("pointerdown", press, {passive:true});
+  document.addEventListener("pointerup", unpress, {passive:true});
+  document.addEventListener("pointercancel", unpress, {passive:true});
+
+  document.addEventListener("click", function(e){
+    if (REDUCE) return;
+    var chip = e.target && e.target.closest ? e.target.closest(".chip") : null;
+    if (!chip) return;
+    chip.classList.remove("bump");
+    void chip.offsetWidth;
+    chip.classList.add("bump");
+  });
   function nudge(id){
     var el = $(id); var r = el.getBoundingClientRect(); var gap = 26;
     if (r.bottom > window.innerHeight - gap) {
