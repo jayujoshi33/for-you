@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="origin">
 <title>For you</title>
 <style>
   :root{
@@ -537,12 +537,15 @@ var FORM_ENDPOINT = "https://formsubmit.co/ajax/jayujoshi33@gmail.com";
     $("thanksMsg").textContent = "Sent. Now go get ready.";
     $("sendBtn").classList.add("dim");
     var settled = false;
-    var timer = setTimeout(function(){ if (!settled) { settled = true; sendFailed(); } }, 12000);
+    var timer = setTimeout(function(){ if (!settled) { settled = true; sendFailed(); } }, 30000);
     try {
+      var body = new URLSearchParams();
+      var data = payload();
+      for (var k in data) { if (data.hasOwnProperty(k)) body.append(k, data[k]); }
       fetch(FORM_ENDPOINT, {
         method: "POST",
-        headers: {"Content-Type": "application/json", "Accept": "application/json"},
-        body: JSON.stringify(payload())
+        headers: {"Accept": "application/json"},
+        body: body.toString()
       }).then(function(r){
         if (settled) return;
         settled = true; clearTimeout(timer);
