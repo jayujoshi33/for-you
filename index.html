@@ -45,6 +45,7 @@
   .screen.on{display:block;animation:in .42s cubic-bezier(.22,.9,.28,1) both}
   @media (max-width:520px){
     .app{align-items:flex-start;padding-top:calc(26px + env(safe-area-inset-top))}
+    .btn{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom))}
   }
   @keyframes in{
     from{opacity:0;transform:translateY(14px)}
@@ -108,8 +109,6 @@
 
   .btn{
     width:100%;
-    position:sticky;
-    bottom:calc(10px + env(safe-area-inset-bottom));
     margin-top:14px;
     padding:17px 20px;
     font-size:1rem;
