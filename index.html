@@ -73,10 +73,11 @@
   .screen.on .sheet .row:nth-child(2){animation-delay:.17s}
   .screen.on .sheet .row:nth-child(3){animation-delay:.24s}
   .screen.on .sheet .row:nth-child(4){animation-delay:.31s}
-  #s7 > *:nth-child(4){animation-delay:.40s}
-  #s7 > *:nth-child(5){animation-delay:.45s}
-  #s7 > *:nth-child(6){animation-delay:.50s}
-  #s7 > *:nth-child(7){animation-delay:.56s}
+  #s7 > *:nth-child(4){animation-delay:.38s}
+  #s7 > *:nth-child(5){animation-delay:.43s}
+  #s7 > *:nth-child(6){animation-delay:.48s}
+  #s7 > *:nth-child(7){animation-delay:.53s}
+  #s7 > *:nth-child(8){animation-delay:.58s}
   @keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 
   .prog{position:relative;height:2px;border-radius:2px;background:rgba(36,30,28,.10);
@@ -161,6 +162,10 @@
     flex:0 0 92px;font-weight:500;white-space:nowrap}
   .row .v{font-size:.94rem;line-height:1.5;color:var(--ink);flex:1;min-width:0;font-weight:500}
 
+  .ask{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+  .arow{display:flex;align-items:center;gap:10px}
+  .arow label{flex:0 0 66px;font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+  .arow .field{padding:11px 13px;font-size:.92rem;letter-spacing:0}
   .aside{font-size:.85rem;color:var(--muted);margin:20px 0 0;line-height:1.6}
   .tap{font-size:.97rem;color:var(--ink);font-weight:500;margin:26px 0 6px}
   .flight,.last{font-size:.93rem;margin:0 0 4px}
@@ -178,6 +183,13 @@
   .big{font-size:1.08rem;line-height:1.65;color:var(--ink);font-weight:500}
   .shake{animation:shake .3s ease}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  @media (max-width:400px){
+    #s7 .row{padding:11px 0}
+    #s7 .tap{margin:16px 0 4px}
+    #s7 .flight,#s7 .last{margin:0 0 2px}
+    #s7 .ask{margin:12px 0 2px}
+    #s7 .btn{margin-top:14px}
+  }
   @media (max-width:370px){
     .app{padding:24px 18px 44px}
     .row .k{flex-basis:78px}
@@ -396,9 +408,23 @@
       <div class="row"><span class="k">&#128205; On the way</span><span class="v" id="sumStop"></span></div>
       <div class="row"><span class="k">&#127911; Song</span><span class="v" id="sumSong"></span></div>
       <div class="row"><span class="k">&#128197; Plan</span><span class="v" id="sumPlan"></span></div>
+      <div class="row"><span class="k">&#9992;&#65039; Flight</span><span class="v" id="sumFlight">not yet</span></div>
+      <div class="row"><span class="k">&#128172; Call me</span><span class="v" id="sumName">not yet</span></div>
     </div>
     <p class="tap">Excited? Tell me by tapping this &#128071;</p>
     <p class="flight">Tell me the time of your flight and I'll be waiting &#9992;&#65039;</p>
+    <div class="ask">
+      <div class="arow">
+        <label for="fTime">Landing</label>
+        <input class="field" id="fTime" type="text" inputmode="text" autocomplete="off" autocapitalize="sentences"
+               spellcheck="false" placeholder="6:40 pm, or whenever" aria-label="Your flight time or landing time" maxlength="60">
+      </div>
+      <div class="arow">
+        <label for="fName">Call me</label>
+        <input class="field" id="fName" type="text" autocomplete="off" autocapitalize="words"
+               spellcheck="false" placeholder="your name" aria-label="What should I call you" maxlength="40">
+      </div>
+    </div>
     <p class="last">Last step: send me your answers &#128140;</p>
     <button class="btn" id="sendBtn">Send it</button>
     <p class="thanks" id="thanksMsg" role="status"></p>
@@ -658,8 +684,17 @@ function sha256hex(str){
     show("s6");
   });
 
+  function liveText(el, out){
+    var v = (el.value || "").trim();
+    out.textContent = v || "not yet";
+  }
+  $("fTime").addEventListener("input", function(){ liveText(this, $("sumFlight")); });
+  $("fName").addEventListener("input", function(){ liveText(this, $("sumName")); });
+
   $("planNext").addEventListener("click", function(){
     state.planText = listOf(state.plan, $("planOther").value, "Your call");
+    liveText($("fTime"), $("sumFlight"));
+    liveText($("fName"), $("sumName"));
     $("sumRide").textContent = state.rideLabel;
     $("sumStop").textContent = state.stopLabel;
     $("sumSong").textContent = state.songText;
@@ -670,13 +705,15 @@ function sha256hex(str){
 
   function payload(){
     return {
-      _subject: "She answered the page",
+      _subject: "She answered the page" + (($("fName").value || "").trim() ? " - " + $("fName").value.trim() : ""),
       _template: "table",
       _captcha: "false",
       Ride: state.rideLabel,
       "On the way": state.stopLabel,
       Song: state.songText,
-      Plan: state.planText
+      Plan: state.planText,
+      "Flight time": ($("fTime").value || "").trim() || "(left blank)",
+      "Call her": ($("fName").value || "").trim() || "(left blank)"
     };
   }
 
